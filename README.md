@@ -1,4 +1,4 @@
-# soa-microservices-vm
+# Microservices Flask sur deux VM VirtualBox
 
 Une mini-boutique découpée en deux microservices REST, chacun hébergé
 sur sa propre machine virtuelle. Le service Commandes interroge le service
