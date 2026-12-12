@@ -23,6 +23,8 @@ Navigateur / curl
 | VM1 | Produits | 192.168.56.101 | 5001 |
 | VM2 | Commandes | 192.168.56.102 | 5002 |
 
+![Les deux VM et leurs adresses IP](deux-vm.png)
+
 ## Stack
 
 VirtualBox · Ubuntu Server 22.04 · Python 3 · Flask · requests
@@ -44,6 +46,7 @@ hôte (communication entre VM). Les IP sont fixées avec Netplan.
 - VM2 : `python commandes.py`
 
 ## API
+![Liste des produits dans le navigateur](liste-produits.png)
 
 ### Service Produits (port 5001)
 
@@ -70,12 +73,15 @@ curl -X POST http://localhost:5002/commandes \
 ```json
 {"id":1,"produit":"Souris","quantite":3,"total":360}
 ```
+![Commande réussie avec un total de 360](commande-reussie.png)
 
 ## Gestion de panne
 
 Si le service Produits est arrêté, le service Commandes détecte
 l'échec (timeout de 3 s) et répond `503 Service Produits indisponible`
 au lieu de planter.
+
+![Erreur 503 quand le service Produits est arrêté](panne-503.png)
 
 ## Pistes d'amélioration
 
